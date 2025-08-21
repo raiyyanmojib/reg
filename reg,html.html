@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Form Validator</title>
+</head>
+<body>
+  <h2>Student Registration Form</h2>
+  <form id="regForm">
+    <label>Name:</label><br>
+    <input type="text" id="name"><br><br>
+
+    <label>Email:</label><br>
+    <input type="text" id="email"><br><br>
+
+    <label>Password:</label><br>
+    <input type="password" id="password"><br><br>
+
+    <button type="submit">Register</button>
+  </form>
+
+  <script>
+    document.getElementById("regForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      let name = document.getElementById("name").value.trim();
+      let email = document.getElementById("email").value.trim();
+      let password = document.getElementById("password").value.trim();
+
+      if (name === "" || email === "" || password === "") {
+        alert("All fields are required!");
+        return;
+      }
+      if (!/^[a-zA-Z ]+$/.test(name)) {
+        alert("Name should contain only letters.");
+        return;
+      }
+      if (!/^[^@]+@[^@]+\.[^@]+$/.test(email)) {
+        alert("Invalid email format.");
+        return;
+      }
+      if (password.length < 6) {
+        alert("Password must be at least 6 characters.");
+        return;
+      }
+
+      alert("Registration Successful!");
+    });
+  </script>
+</body>
+</html>
